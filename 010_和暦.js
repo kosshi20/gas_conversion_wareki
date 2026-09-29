@@ -2,7 +2,7 @@
  * 和暦を取得するための関数
  * @param {number} year - 西暦
  * @return {string} - 和暦
- */ 
+ */
 function wareki(year) {
   return convertToWareki(year, "name");
 }
@@ -26,8 +26,14 @@ function initialWareki(year) {
  */
 function nendo(year, month) {
   // 1月~3月の場合は、計算対象の西暦を1年分「戻す」
-  const fiscalYear = month <= 3 ? year - 1 : year;
-  
+  let fiscalYear;
+  if (month <= 3) {
+    fiscalYear = year - 1;
+
+  } else {
+    fiscalYear = year;
+  }
+
   return convertToWareki(fiscalYear, "name");
 }
 
@@ -40,7 +46,13 @@ function nendo(year, month) {
  */
 function initialNendo(year, month) {
   // 1月~3月の場合は、計算対象の西暦を1年分「戻す」
-  const fiscalYear = month <= 3 ? year - 1 : year;
-  
+  let fiscalYear;
+  if (month <= 3) {
+    fiscalYear = year - 1;
+
+  } else {
+    fiscalYear = year;
+  }
+
   return convertToWareki(fiscalYear, "symbol");
 }

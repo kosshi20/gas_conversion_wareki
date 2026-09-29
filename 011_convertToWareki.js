@@ -13,9 +13,20 @@ function convertToWareki(year, type) {
       const warekiYear = year - baseYear;
 
       // 1年は「元年」とする
-      const yearDisplay = (warekiYear === 1 && type === "name") ? "元" : warekiYear;
+      let yearDisplay;
+      if (warekiYear === 1 && type === "name") {
+        yearDisplay = "元";
 
-      return type === "name" ? `${era.name} ${yearDisplay}` : `${era.symbol}${warekiYear}`;
+      } else {
+        yearDisplay = warekiYear;
+      }
+
+      if (type === "name") {
+        return `${era.name} ${yearDisplay}`;
+
+      } else {
+        return `${era.symbol}${warekiYear}`;
+      }
     }
   }
   return "";
